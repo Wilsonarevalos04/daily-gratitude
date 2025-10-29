@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro - Diario de Gratitud{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm form-card">
+                <div class="card-body p-4">
+                    <h2 class="card-title text-center mb-4">Crear Cuenta</h2>
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="form-group mb-3">
+                                {{ field.label_tag }}
+                                <input type="{{ field.field.widget.input_type }}" 
+                                       name="{{ field.name }}"
+                                       class="form-control {% if field.errors %}is-invalid{% endif %}"
+                                       id="{{ field.id_for_label }}"
+                                       {% if field.field.required %}required{% endif %}
+                                >
+                                {% if field.help_text %}
+                                    <small class="form-text text-muted">{{ field.help_text }}</small>
+                                {% endif %}
+                                {% if field.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Registrarse</button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <p class="mb-0">¿Ya tienes cuenta? <a href="{% url 'users:login' %}">Inicia Sesión</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
